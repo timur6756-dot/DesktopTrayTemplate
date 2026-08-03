@@ -23,3 +23,13 @@ from traycore import (
     ProviderSnapshot,
 )
 ```
+
+## Requirements
+
+### Runtime
+
+- Pillow >= 12.3.0
+
+### Development
+
+- pytest >= 9.1.1

@@ -11,3 +11,15 @@ Architecture Decision Records (ADR) are stored in:
 ```text
 docs/adr/
 ```
+
+## Public API
+
+Applications should import framework classes directly from the package:
+
+```python
+from traycore import (
+    Application,
+    DataProvider,
+    ProviderSnapshot,
+)
+```

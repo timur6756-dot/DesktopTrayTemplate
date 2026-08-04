@@ -3,18 +3,20 @@ DesktopTrayTemplate public API.
 """
 
 from .app import Application
+from .icons import load_icon
 from .language import Translator
-from .provider import (
-    DataProvider,
-    ProviderSnapshot,
+from .menu import MenuBuilder, MenuItem
+from .notifications import Notification, NotificationService
+from .provider import DataProvider, ProviderSnapshot
+from .pystray_backend import (
+    PystrayBackend,
+    PystrayNotificationService,
 )
 from .settings import SettingsStore
 from .single_instance import SingleInstanceLock
-from .sleep import (
-    SleepCheckResult,
-    SleepDetector,
-)
+from .sleep import SleepCheckResult, SleepDetector
 from .tooltip import sanitize_tooltip
+from .tray import TrayView
 
 __all__ = [
     "Application",
@@ -26,4 +28,12 @@ __all__ = [
     "SleepCheckResult",
     "Translator",
     "sanitize_tooltip",
+    "load_icon",
+    "MenuItem",
+    "MenuBuilder",
+    "Notification",
+    "NotificationService",
+    "TrayView",
+    "PystrayBackend",
+    "PystrayNotificationService",
 ]

@@ -16,3 +16,14 @@ dist/
 
 # IDE
 .vscode/
+
+# Coverage (отчёты о покрытии тестами)
+.coverage
+htmlcov/
+
+# Python packaging (служебные файлы сборки)
+*.egg-info/
+
+# OS files (служебные файлы операционной системы)
+.DS_Store
+Thumbs.db

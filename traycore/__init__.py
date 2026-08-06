@@ -17,6 +17,7 @@ from .single_instance import SingleInstanceLock
 from .sleep import SleepCheckResult, SleepDetector
 from .tooltip import sanitize_tooltip
 from .tray import TrayView
+from .controller import BaseApplicationController
 
 __all__ = [
     "Application",
@@ -36,4 +37,5 @@ __all__ = [
     "TrayView",
     "PystrayBackend",
     "PystrayNotificationService",
+    "BaseApplicationController",
 ]

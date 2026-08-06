@@ -231,7 +231,7 @@ python -m pytest
 Current status:
 
 ```
-15 tests passed
+16 tests passed
 ```
 
 ---

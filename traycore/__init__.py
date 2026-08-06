@@ -18,6 +18,7 @@ from .sleep import SleepCheckResult, SleepDetector
 from .tooltip import sanitize_tooltip
 from .tray import TrayView
 from .controller import BaseApplicationController
+from ._version import __version__
 
 __all__ = [
     "Application",
@@ -38,4 +39,5 @@ __all__ = [
     "PystrayBackend",
     "PystrayNotificationService",
     "BaseApplicationController",
+    "__version__",
 ]

@@ -1,7 +1,7 @@
 # DesktopTrayTemplate
 
 ![Python](https://img.shields.io/badge/python-3.14-blue)
-![Tests](https://img.shields.io/badge/tests-15%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-16%20passed-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 A reusable SDK (Software Development Kit — комплект средств разработки)
@@ -98,7 +98,7 @@ Activate it:
 Install development dependencies:
 
 ```powershell
-python -m pip install -r requirements-dev.txt
+python -m pip install -e ".[dev]"
 ```
 
 Run all tests:
@@ -211,10 +211,12 @@ DesktopTrayTemplate
 
 - Python 3.14
 - Pillow >= 12.3.0
+- pystray >= 0.19.5
 
 ## Development
 
 - pytest >= 9.1.1
+- build >= 1.2.2
 
 ---
 

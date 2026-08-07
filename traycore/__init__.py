@@ -17,7 +17,7 @@ from .backends import (
 from .settings import SettingsStore
 from .single_instance import SingleInstanceLock
 from .sleep import SleepCheckResult, SleepDetector
-from .tooltip import sanitize_tooltip
+
 from .tray import TrayView
 from .controller import BaseApplicationController
 from ._version import __version__
@@ -31,7 +31,7 @@ __all__ = [
     "SleepDetector",
     "SleepCheckResult",
     "Translator",
-    "sanitize_tooltip",
+    
     "load_icon",
     "MenuItem",
     "MenuBuilder",

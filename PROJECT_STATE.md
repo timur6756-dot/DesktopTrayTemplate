@@ -5,8 +5,8 @@
 Project: DesktopTrayTemplate
 Status: Active
 Current Stage: SDK v0.3 — Core API Consolidation
-Current Task: Define the SDK core object model and remove remaining architectural inconsistencies.
-Next Action: Review the remaining public interfaces and establish the stable SDK core.
+Current Task: Continue Core API consolidation after backend decoupling.
+Next Action: Identify the next highest-priority architectural inconsistency in the public SDK core.
 
 ---
 
@@ -33,6 +33,11 @@ Develop a production-quality Python SDK for creating Windows system tray applica
 - `sanitize_tooltip` removed from the root Public API
 - `load_icon` retained as a public SDK function
 - SDK v0.2 Pull Request reviewed, tested, and merged into `main`
+- Backend abstraction introduced via `TrayBackend`
+- `PystrayBackend` updated to implement `TrayBackend`
+- `BaseApplicationController` decoupled from concrete backend implementation
+- Demo controller updated to build the backend explicitly
+- SDK v0.3 Package 1 Pull Request tested, reviewed, and merged
 
 ---
 

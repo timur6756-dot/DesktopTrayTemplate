@@ -9,68 +9,68 @@ from typing import Any
 
 class SettingsStore:
     """
-    Универсальное хранение настроек приложения.
+    Universal application settings storage.
 
-    Настройки сохраняются в:
+    By default settings are stored in:
 
     %APPDATA%\\<app_name>\\settings.json
+
+    A custom directory may be supplied explicitly.
     """
 
     def __init__(
         self,
         app_name: str,
         defaults: dict[str, Any] | None = None,
+        *,
+        directory: str | Path | None = None,
     ) -> None:
-
         if not app_name.strip():
             raise ValueError("app_name must not be empty.")
 
         self.app_name = app_name.strip()
-
         self.defaults = defaults.copy() if defaults is not None else {}
 
-        self.directory = self._get_settings_directory()
+        if directory is None:
+            self.directory = self._get_default_settings_directory()
+        else:
+            self.directory = Path(directory)
+
+        self.directory.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
 
         self.path = self.directory / "settings.json"
 
-    def _get_settings_directory(
+    def _get_default_settings_directory(
         self,
     ) -> Path:
         """
-        Возвращает каталог настроек приложения.
+        Returns the default application settings directory.
 
-        Основной вариант:
+        Primary:
         %APPDATA%\\<app_name>
 
-        Резервный вариант:
+        Fallback:
         ~/.<app_name>
         """
 
         appdata = os.environ.get("APPDATA")
 
         if appdata:
+            return Path(appdata) / self.app_name
 
-            directory = Path(appdata) / self.app_name
-
-        else:
-
-            directory = Path.home() / f".{self.app_name}"
-
-        directory.mkdir(
-            parents=True,
-            exist_ok=True,
-        )
-
-        return directory
+        return Path.home() / f".{self.app_name}"
 
     def load(
         self,
     ) -> dict[str, Any]:
         """
-        Загружает настройки.
+        Loads settings.
 
-        При отсутствии файла возвращает
-        копию настроек по умолчанию.
+        If the settings file does not exist or cannot be read,
+        returns a copy of the default settings.
         """
 
         result = self.defaults.copy()
@@ -79,26 +79,19 @@ class SettingsStore:
             return result
 
         try:
-
             with self.path.open(
                 "r",
                 encoding="utf-8",
             ) as file:
-
                 loaded = json.load(file)
 
         except (
             OSError,
             json.JSONDecodeError,
         ):
-
             return result
 
-        if not isinstance(
-            loaded,
-            dict,
-        ):
-
+        if not isinstance(loaded, dict):
             return result
 
         result.update(loaded)
@@ -110,26 +103,19 @@ class SettingsStore:
         settings: dict[str, Any],
     ) -> bool:
         """
-        Сохраняет настройки.
+        Saves settings.
 
-        Возвращает True при успехе
-        и False при ошибке записи.
+        Returns True on success and False on write failure.
         """
 
-        if not isinstance(
-            settings,
-            dict,
-        ):
-
+        if not isinstance(settings, dict):
             raise TypeError("settings must be a dictionary.")
 
         try:
-
             with self.path.open(
                 "w",
                 encoding="utf-8",
             ) as file:
-
                 json.dump(
                     settings,
                     file,
@@ -139,7 +125,6 @@ class SettingsStore:
                 )
 
         except OSError:
-
             return False
 
         return True
@@ -150,7 +135,7 @@ class SettingsStore:
         default: Any = None,
     ) -> Any:
         """
-        Возвращает отдельное значение.
+        Returns a single setting value.
         """
 
         settings = self.load()
@@ -166,12 +151,10 @@ class SettingsStore:
         value: Any,
     ) -> bool:
         """
-        Сохраняет одно значение,
-        сохраняя остальные настройки.
+        Saves one setting while preserving the others.
         """
 
         settings = self.load()
-
         settings[key] = value
 
         return self.save(settings)
@@ -180,8 +163,7 @@ class SettingsStore:
         self,
     ) -> bool:
         """
-        Возвращает настройки
-        к значениям по умолчанию.
+        Restores default settings.
         """
 
         return self.save(self.defaults.copy())

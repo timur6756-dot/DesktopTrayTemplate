@@ -2,11 +2,11 @@
 
 ## Metadata
 
-Project: DesktopTrayTemplate  
-Status: Active  
-Current Stage: SDK v0.2 — Public API Stabilization  
-Current Task: Review remaining Public API exports  
-Next Action: Determine whether `sanitize_tooltip` and `load_icon` should remain public.
+Project: DesktopTrayTemplate
+Status: Active
+Current Stage: SDK v0.3 — Core API Consolidation
+Current Task: Define the SDK core object model and remove remaining architectural inconsistencies.
+Next Action: Review the remaining public interfaces and establish the stable SDK core.
 
 ---
 
@@ -29,27 +29,20 @@ Develop a production-quality Python SDK for creating Windows system tray applica
 - Public API review completed
 - Backend package refactoring completed
 - Backward compatibility layer preserved
-- Feature branch `feature/api-stabilization` created and pushed
+- Feature branch `feature/api-stabilization` completed and merged
+- `sanitize_tooltip` removed from the root Public API
+- `load_icon` retained as a public SDK function
+- SDK v0.2 Pull Request reviewed, tested, and merged into `main`
 
 ---
 
 ## Current Definition of Done
 
-- [x] Public API reviewed
-- [x] Internal API identified
-- [ ] Public API cleaned
-- [x] Tests passed locally
-- [ ] GitHub Actions passed for the feature branch
+- [ ] Core API consolidated
+- [ ] Architecture reviewed
+- [ ] Tests passed
+- [ ] GitHub Actions passed
 - [ ] Release Review completed
-
----
-
-## Current Public API Questions
-
-Review whether these utility functions should remain exported from `traycore`:
-
-- `sanitize_tooltip`
-- `load_icon`
 
 ---
 

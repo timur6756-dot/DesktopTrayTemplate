@@ -6,12 +6,12 @@ from abc import ABC, abstractmethod
 from PIL import Image
 
 from traycore.app import Application
+from traycore.backend import TrayBackend
 from traycore.menu import MenuBuilder
 from traycore.provider import (
     DataProvider,
     ProviderSnapshot,
 )
-from traycore.pystray_backend import PystrayBackend
 from traycore.tray import TrayView
 
 
@@ -20,7 +20,7 @@ class BaseApplicationController(ABC):
     Base controller coordinating a tray application.
 
     Subclasses provide application-specific components:
-    Provider, Menu and Icon Factory.
+    Provider, Menu, Icon Factory and Backend.
     """
 
     app_name = "DesktopTrayApplication"
@@ -37,7 +37,7 @@ class BaseApplicationController(ABC):
 
         self.provider: DataProvider | None = None
         self.tray_view: TrayView | None = None
-        self.backend: PystrayBackend | None = None
+        self.backend: TrayBackend | None = None
         self.application: Application | None = None
 
         self._initialized = False
@@ -70,6 +70,20 @@ class BaseApplicationController(ABC):
         """
         raise NotImplementedError
 
+    @abstractmethod
+    def build_backend(
+        self,
+        tray_view: TrayView,
+    ) -> TrayBackend:
+        """
+        Creates the platform-specific tray backend.
+
+        The controller depends only on TrayBackend.
+        Concrete subclasses decide which backend implementation
+        should be used.
+        """
+        raise NotImplementedError
+
     def initialize(
         self,
     ) -> None:
@@ -89,19 +103,15 @@ class BaseApplicationController(ABC):
             menu=self.build_menu(),
         )
 
-        self.backend = PystrayBackend(
-            name=self.app_name,
-            tray_view=self.tray_view,
-            fallback_icon=self.create_icon(None),
-            fallback_title=self.fallback_title,
-            logger=self.logger,
+        self.backend = self.build_backend(
+            self.tray_view,
         )
 
         self.application = Application(
             app_name=self.app_name,
             provider=self.provider,
-            check_interval_seconds=(self.check_interval_seconds),
-            sleep_threshold_seconds=(self.sleep_threshold_seconds),
+            check_interval_seconds=self.check_interval_seconds,
+            sleep_threshold_seconds=self.sleep_threshold_seconds,
             on_snapshot=self._handle_snapshot,
             on_error=self._handle_error,
             logger=self.logger,
@@ -176,7 +186,7 @@ class BaseApplicationController(ABC):
             raise RuntimeError("Controller initialization failed.")
 
         if not self.application.start():
-            self.logger.warning("Another application instance " "is already running.")
+            self.logger.warning("Another application instance is already running.")
             return False
 
         try:

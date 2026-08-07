@@ -5,8 +5,8 @@
 Project: DesktopTrayTemplate
 Status: Active
 Current Stage: SDK v0.3 — Core API Consolidation
-Current Task: Continue SDK v0.3 Core API consolidation.
-Next Action: Identify the next highest-priority architectural improvement.
+Current Task: Continue SDK v0.3 Core API refinement.
+Next Action: Review the remaining SDK core components and implement the next highest-priority improvement.
 
 ---
 
@@ -42,6 +42,9 @@ Develop a production-quality Python SDK for creating Windows system tray applica
 - `TrayBackend` promoted to the root public API
 - Backend-specific implementations removed from the root public API
 - SDK v0.3 Package 2 Pull Request tested, reviewed, and merged
+- SettingsStore supports custom settings directory
+- SettingsStore test coverage expanded to 21 unit tests
+- SDK v0.3 Package 3 Pull Request tested, reviewed, and merged
 
 ---
 

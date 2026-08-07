@@ -112,6 +112,91 @@ Launch the demo application:
 ```powershell
 python -m template.main
 ```
+---
+
+---
+
+# Developer Environment
+
+DesktopTrayTemplate includes a Windows developer launcher that prepares
+the local development environment automatically.
+
+To start the development environment simply run:
+
+```text
+Start-Dev.bat
+```
+
+The launcher automatically:
+
+- opens Windows PowerShell;
+- activates the Python virtual environment;
+- switches to the project root;
+- verifies that Python and Git are available;
+- displays Python, Git and current branch information;
+- shows the current Git working tree status;
+- performs a safe `git fetch`;
+- opens (or reuses) the project in Visual Studio Code;
+- provides helper commands for everyday development.
+
+## Common Commands
+
+### Git
+
+```text
+gs          git status
+gss         git status --short
+ga          git add
+gaa         git add --all
+gc          git commit
+gcm         git commit -m
+gp          git push
+gpl         git pull
+gf          git fetch
+gb          git branch
+gco         git checkout
+gsw         git switch
+gl          git log --oneline --graph --decorate -20
+gla         git log --oneline --graph --decorate --all -30
+gd          git diff
+gds         git diff --staged
+```
+
+### Python
+
+```text
+py          python
+pipi        python -m pip install
+pipu        python -m pip install --upgrade
+piplist     python -m pip list
+pipout      python -m pip list --outdated
+```
+
+### Testing
+
+```text
+test        python -m pytest
+testv       python -m pytest -v
+testq       python -m pytest -q
+testfail    python -m pytest -x -v
+```
+
+### Project
+
+```text
+root        return to the project root
+venv        display the active virtual environment
+treep       show the project directory tree
+ll          list directory contents
+clsdev      clear the screen and return to the project root
+codehere    open the project in Visual Studio Code
+codereload  reuse the current Visual Studio Code window
+devhelp     display all available helper commands
+```
+
+The developer launcher is intended for contributors working on
+DesktopTrayTemplate itself. Applications that use DesktopTrayTemplate as
+an SDK do not require these scripts.
 
 ---
 

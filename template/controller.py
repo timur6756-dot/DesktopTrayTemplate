@@ -8,9 +8,10 @@ from traycore import (
     MenuBuilder,
     ProviderSnapshot,
 )
-from traycore.controller import (
-    BaseApplicationController,
-)
+from traycore.backend import TrayBackend
+from traycore.backends import PystrayBackend
+from traycore.controller import BaseApplicationController
+from traycore.tray import TrayView
 
 
 class DemoApplicationController(
@@ -49,6 +50,18 @@ class DemoApplicationController(
                 "Exit",
                 self.stop,
             )
+        )
+
+    def build_backend(
+        self,
+        tray_view: TrayView,
+    ) -> TrayBackend:
+        return PystrayBackend(
+            name=self.app_name,
+            tray_view=tray_view,
+            fallback_icon=self.create_icon(None),
+            fallback_title=self.fallback_title,
+            logger=self.logger,
         )
 
     def _show_demo_notification(
@@ -92,7 +105,6 @@ class DemoApplicationController(
         )
 
         text_width = bounding_box[2] - bounding_box[0]
-
         text_height = bounding_box[3] - bounding_box[1]
 
         x = (64 - text_width) // 2

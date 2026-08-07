@@ -13,6 +13,8 @@ from traycore.notifications import (
 )
 from traycore.tray import TrayView
 
+from traycore.backend import TrayBackend
+
 MenuErrorHandler = Callable[[Exception], None]
 
 
@@ -56,7 +58,7 @@ class PystrayNotificationService(
             self._logger.exception("Failed to display tray notification.")
 
 
-class PystrayBackend:
+class PystrayBackend(TrayBackend):
     """
     Adapter connecting the toolkit-independent TrayView
     to the pystray system-tray implementation.
